@@ -7,24 +7,22 @@ using namespace std;
 void solve() {
     int n;
     cin>>n;
+
     vector<int> a(n);
     for(auto &v:a) cin>>v;
-    int g=0;
-    int c=0;
 
+    int flag=0;
     for(int i=0;i<n;i++){
         for(int j=i+1;j<n;j++){
-            g=gcd(a[i],a[j]);
-            if(g>=2) {
-                    
-                     c=1;
+
+            if(__gcd(a[i],a[j])<=2) {
+                flag=1;
             }
         }
     }
-    if(c==0) cout<<"YES\n";
-    else cout<<"NO\n";
-                    
 
+    if(flag==0) cout<<"No\n";
+    else cout<<"Yes\n";
 }
 
 int main() {
